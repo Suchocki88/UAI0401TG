@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lesson 4.1: What Is Bias? - Teacher's Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            height: 1600px;
+            overflow-y: auto;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        .lesson-info {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .nav-buttons {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.4rem;
+            margin-top: 1rem;
+        }
+        .nav-buttons a {
+            display: block;
+            padding: 0.4rem 0.6rem;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            text-decoration: none;
+            font-size: 0.75rem;
+            border-radius: 4px;
+            transition: background 0.2s;
+            border: 1px solid rgba(255,255,255,0.3);
+            text-align: center;
+        }
+        .nav-buttons a:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        .content {
+            padding: 2rem;
+        }
+        .section {
+            margin-bottom: 3rem;
+        }
+        .section h2 {
+            color: #667eea;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #667eea;
+        }
+        .section h3 {
+            color: #764ba2;
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .section h4 {
+            color: #555;
+            font-size: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+        .highlight-box {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .success-box {
+            background: #e8f5e9;
+            border-left: 4px solid #4caf50;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .tip-box {
+            background: #f3e5f5;
+            border-left: 4px solid #9c27b0;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .script-box {
+            background: #fafafa;
+            border: 2px solid #ddd;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+            font-style: italic;
+        }
+        .script-label {
+            background: #667eea;
+            color: white;
+            padding: 0.3rem 0.6rem;
+            border-radius: 3px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            font-style: normal;
+            font-weight: bold;
+        }
+        .teacher-note {
+            background: #fff9c4;
+            border-left: 4px solid #fbc02d;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 4px;
+        }
+        .objectives-list {
+            margin: 1rem 0;
+        }
+        .objectives-list ul, .objectives-list ol {
+            margin-left: 2rem;
+            margin-top: 0.5rem;
+        }
+        .objectives-list li {
+            margin: 0.5rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+        }
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 0.8rem;
+            text-align: left;
+            font-weight: 600;
+        }
+        table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid #ddd;
+        }
+        table tr:hover {
+            background: #f5f5f5;
+        }
+        .timeline {
+            margin: 1.5rem 0;
+        }
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 120px 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        .timeline-time {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 0.9rem;
+        }
+        .timeline-content ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .timeline-content li {
+            margin: 0.3rem 0;
+        }
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1rem 0;
+        }
+        .material-card {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 8px;
+            border: 1px solid #e0e0e0;
+        }
+        .material-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        .material-card ul {
+            margin-left: 1.5rem;
+            margin-top: 0.5rem;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #45a049;
+        }
+        .scenario-card {
+            background: #f5f5f5;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 0.75rem 0;
+        }
+        .scenario-card h4 {
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        .answer-key {
+            background: #e8f5e9;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            margin-top: 0.5rem;
+            font-size: 0.9rem;
+        }
+        @media print {
+            .print-button {
+                display: none;
+            }
+            .header {
+                position: relative;
+            }
+            .nav-buttons {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧠 Lesson 4.1: What Is Bias?</h1>
+            <div class="subtitle">Teacher's Guide | Lesson Day</div>
+            <div class="lesson-info">Chapter 4: AI Bias</div>
+            <div class="nav-buttons">
+                <a href="#overview">📋 Overview</a>
+                <a href="#objectives">🎯 Objectives</a>
+                <a href="#materials">📦 Materials</a>
+                <a href="#preparation">🔧 Preparation</a>
+                <a href="#lesson-flow">⏱️ Lesson Flow</a>
+                <a href="#facilitation">👨‍🏫 Facilitation</a>
+                <a href="#assessment">📊 Assessment</a>
+                <a href="#differentiation">♿ Support</a>
+                <a href="#challenges">🚧 Challenges</a>
+                <a href="#reflection">💭 Reflection</a>
+            </div>
+        </div>
+
+        <button class="print-button" onclick="window.print()">🖨️ Print Guide</button>
+
+        <div class="content">
+
+            <!-- OVERVIEW SECTION -->
+            <section id="overview" class="section">
+                <h2>📋 Lesson Overview</h2>
+                <div class="highlight-box">
+                    <h4>🎯 The Big Idea</h4>
+                    <p>Students explore human bias before examining AI bias. This foundational lesson establishes that bias is a normal function of human cognition—not a character flaw. By examining their own everyday biases first, students build the metacognitive awareness needed to analyze AI bias without defensiveness or cynicism.</p>
+                </div>
+
+                <h3>Why This Lesson Matters</h3>
+                <p>This is the gateway to Chapter 4's exploration of AI bias. If students feel accused or defensive, they'll disengage from the entire chapter. By framing bias as "how brains work" rather than "what bad people do," we create psychological safety for honest self-reflection and genuine learning.</p>
+
+                <div class="success-box">
+                    <h4>✅ Success Indicators</h4>
+                    <ul>
+                        <li>Students can define and distinguish between the four bias types</li>
+                        <li>Students recognize bias in everyday scenarios (not just controversial ones)</li>
+                        <li>Students acknowledge their own biases without shame</li>
+                        <li>Students can explain why bias exists as a cognitive function</li>
+                        <li>Students make the connection: if humans have bias, and humans create AI training data...</li>
+                    </ul>
+                </div>
+
+                <h3>Lesson Connections</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li><strong>Chapter 1:</strong> Different types of intelligence—now examining how intelligence includes cognitive shortcuts</li>
+                        <li><strong>Chapter 2:</strong> AI learns from human-created examples—those examples contain human biases</li>
+                        <li><strong>Lesson 4.2:</strong> Tomorrow's lesson explicitly connects human bias to AI training data</li>
+                        <li><strong>Chapter 4 arc:</strong> Students must understand human bias before they can recognize AI bias</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- OBJECTIVES SECTION -->
+            <section id="objectives" class="section">
+                <h2>🎯 Learning Objectives</h2>
+
+                <h3>Content Knowledge</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li>Students will define bias as a cognitive shortcut, not a character flaw</li>
+                        <li>Students will identify four types of bias: confirmation, availability, implicit, and in-group</li>
+                        <li>Students will explain why bias exists as an evolutionary and cognitive function</li>
+                    </ul>
+                </div>
+
+                <h3>Skills & Practices</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li>Students will analyze scenarios to identify which bias type is operating</li>
+                        <li>Students will recognize bias in neutral, everyday contexts (not just controversial ones)</li>
+                        <li>Students will document self-reflection about their own biases in field journals</li>
+                    </ul>
+                </div>
+
+                <h3>Dispositions & Mindsets</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li>Students will approach bias awareness with curiosity rather than guilt</li>
+                        <li>Students will recognize that awareness is the goal, not elimination</li>
+                        <li>Students will feel psychologically safe discussing sensitive topics</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- MATERIALS SECTION -->
+            <section id="materials" class="section">
+                <h2>📦 Materials</h2>
+                <div class="materials-grid">
+                    <div class="material-card">
+                        <h4>Teacher Materials</h4>
+                        <ul>
+                            <li>Whiteboard/projector for definition building</li>
+                            <li>Scenario cards (5 scenarios, print or project)</li>
+                            <li>Timer for activity pacing</li>
+                            <li>This teacher's guide</li>
+                        </ul>
+                    </div>
+                    <div class="material-card">
+                        <h4>Student Materials</h4>
+                        <ul>
+                            <li>Field journal</li>
+                            <li>Lesson 4.1 student guide</li>
+                            <li>Pen/pencil</li>
+                        </ul>
+                    </div>
+                    <div class="material-card">
+                        <h4>Optional Resources</h4>
+                        <ul>
+                            <li>Video: "Human Bias" intro video (if available)</li>
+                            <li>Posted ground rules chart for Chapter 4</li>
+                            <li>Index cards for anonymous questions</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PREPARATION SECTION -->
+            <section id="preparation" class="section">
+                <h2>🔧 Preparation</h2>
+
+                <h3>Before Class</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li>Review all five scenarios and anticipate student responses</li>
+                        <li>Prepare whiteboard space for collaborative definition building</li>
+                        <li>Decide whether to use printed scenario cards or project them</li>
+                        <li>Consider your classroom's specific dynamics—which students might feel targeted by bias discussions?</li>
+                        <li>Review the ground rules for Chapter 4 (end of lesson)</li>
+                    </ul>
+                </div>
+
+                <div class="warning-box">
+                    <h4>⚠️ Critical Preparation</h4>
+                    <p>This lesson requires establishing psychological safety. Before class, think through:</p>
+                    <ul>
+                        <li>How will you respond if a student shares experiencing bias directed at them?</li>
+                        <li>How will you redirect if discussion veers into politically charged territory?</li>
+                        <li>Which students might need extra support during self-reflection activities?</li>
+                    </ul>
+                </div>
+
+                <h3>Room Setup</h3>
+                <p>Standard classroom arrangement works well. Students will work in small groups (3-4) for scenario analysis, so ensure easy regrouping. Consider placing students who might struggle with self-reflection near supportive peers.</p>
+            </section>
+
+            <!-- LESSON FLOW SECTION -->
+            <section id="lesson-flow" class="section">
+                <h2>⏱️ Lesson Flow (50 minutes)</h2>
+
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:00 - 0:08<br>(8 min)</div>
+                        <div class="timeline-content">
+                            <h4>Opening: The Invisible Filter</h4>
+                            <ul>
+                                <li>Present the coffee shop scenario</li>
+                                <li>Individual think time (1 min): What information did your brain use?</li>
+                                <li>Pair-share (2 min): Compare with partner</li>
+                                <li>Quick harvest (3 min): Collect 5-7 responses on board</li>
+                                <li>Bridge: "These instant judgments are called bias—and everyone does this"</li>
+                            </ul>
+                            <div class="tip-box">
+                                <strong>Tip:</strong> The coffee shop scenario is intentionally neutral. Avoid switching to more charged examples—the point is that bias operates in mundane situations, not just controversial ones.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:08 - 0:15<br>(7 min)</div>
+                        <div class="timeline-content">
+                            <h4>Part I: What Is Bias?</h4>
+                            <ul>
+                                <li>Build working definition collaboratively on board</li>
+                                <li>Introduce four bias types with brief explanations:
+                                    <ul>
+                                        <li><strong>Confirmation bias:</strong> Notice what confirms our beliefs</li>
+                                        <li><strong>Availability bias:</strong> Judge likelihood by what comes to mind easily</li>
+                                        <li><strong>Implicit bias:</strong> Unconscious stereotypes affecting our actions</li>
+                                        <li><strong>In-group bias:</strong> Favor people similar to us</li>
+                                    </ul>
+                                </li>
+                                <li>Key point: "These are about how brains work, not about being mean on purpose"</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:15 - 0:32<br>(17 min)</div>
+                        <div class="timeline-content">
+                            <h4>Part II: Bias Scenarios</h4>
+                            <ul>
+                                <li>Form groups of 3-4 students</li>
+                                <li>Distribute 2-3 scenarios per group (5 min reading/discussing)</li>
+                                <li>Groups identify: bias type, why the brain took this shortcut, harmful/helpful/neutral?</li>
+                                <li>Share-out: Each group reports on one scenario (8 min)</li>
+                                <li>Class discussion: Which bias surprised you most? (4 min)</li>
+                            </ul>
+                            <div class="teacher-note">
+                                <strong>Note:</strong> The scenarios are intentionally low-stakes (playlists, cafeteria seats). If students try to introduce politically charged examples, redirect: "We're focusing on everyday bias first—we'll get to bigger issues later in the chapter."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:32 - 0:38<br>(6 min)</div>
+                        <div class="timeline-content">
+                            <h4>Part III: Why Does Bias Exist?</h4>
+                            <ul>
+                                <li>Facilitate discussion around four reasons:
+                                    <ul>
+                                        <li>Information overload—too much to process consciously</li>
+                                        <li>Pattern recognition—evolved for survival</li>
+                                        <li>Social belonging—in-groups kept ancestors alive</li>
+                                        <li>Cognitive efficiency—can't deeply analyze everything</li>
+                                    </ul>
+                                </li>
+                                <li>Bridge to AI: "If humans have biases, and humans create AI training data..."</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:38 - 0:45<br>(7 min)</div>
+                        <div class="timeline-content">
+                            <h4>Field Journal Reflection</h4>
+                            <ul>
+                                <li>Students complete four journal prompts individually</li>
+                                <li>Emphasize: "Be honest—this isn't about judging yourself"</li>
+                                <li>Circulate to ensure engagement, not to read content</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item">
+                        <div class="timeline-time">0:45 - 0:50<br>(5 min)</div>
+                        <div class="timeline-content">
+                            <h4>Closing: Ground Rules for Chapter 4</h4>
+                            <ul>
+                                <li>Present five ground rules for upcoming discussions</li>
+                                <li>Emphasize: "The goal is awareness, not blame"</li>
+                                <li>Preview: "Next lesson, we'll see how human biases get baked into AI"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FACILITATION SECTION -->
+            <section id="facilitation" class="section">
+                <h2>👨‍🏫 Facilitation Guide</h2>
+
+                <h3>Opening Script</h3>
+                <div class="script-box">
+                    <div class="script-label">SAY</div>
+                    "Imagine you walk into a coffee shop you've never been to before. Within three seconds—before you've consciously thought about anything—your brain has already made dozens of judgments. Is this place safe? Will I like the coffee? Do I fit in here? Should I stay?<br><br>
+                    You didn't think through those questions. Your brain just... decided. Today we're going to explore how that works—and why ALL of us do this, all the time. It's called bias, and it's not something only 'bad people' have. It's how human brains work."
+                </div>
+
+                <h3>Definition Building Script</h3>
+                <div class="script-box">
+                    <div class="script-label">SAY</div>
+                    "Let's build a working definition together. Bias is a mental shortcut that helps us make quick decisions based on past experiences, patterns we've noticed, or information we've been exposed to.<br><br>
+                    Here's the important part: Bias isn't always bad—it's often helpful! But it can also lead us astray. Let me introduce four types we'll work with today..."
+                </div>
+
+                <h3>Key Transition: From Human to AI</h3>
+                <div class="script-box">
+                    <div class="script-label">SAY</div>
+                    "So bias isn't about being a bad person. It's about being a human with a human brain. The problem isn't HAVING biases—the problem is being UNAWARE of them.<br><br>
+                    And here's what we're going to explore in Chapter 4: If humans have biases, and humans create the data that trains AI... what does that mean for AI?"
+                </div>
+
+                <h3>Ground Rules Presentation</h3>
+                <div class="script-box">
+                    <div class="script-label">SAY</div>
+                    "This chapter will involve discussing sensitive topics—stereotypes, cultural assumptions, unfairness. Here are our ground rules:<br><br>
+                    1. <strong>Everyone has biases.</strong> This is about building awareness, not blame.<br>
+                    2. <strong>Different perspectives are valuable.</strong> Our diverse backgrounds help us see what others might miss.<br>
+                    3. <strong>Intent vs. impact.</strong> Good intentions can still cause harm through unconscious bias.<br>
+                    4. <strong>Safe space for mistakes.</strong> Recognizing bias in yourself is growth, not failure.<br>
+                    5. <strong>Respect each other's experiences.</strong> If someone shares experiencing bias, believe them."
+                </div>
+            </section>
+
+            <!-- ASSESSMENT SECTION -->
+            <section id="assessment" class="section">
+                <h2>📊 Assessment</h2>
+
+                <h3>Formative Assessment (During Lesson)</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li><strong>Scenario discussions:</strong> Listen for accurate identification of bias types</li>
+                        <li><strong>Share-out responses:</strong> Check for understanding of why bias exists</li>
+                        <li><strong>Field journal engagement:</strong> Observe (don't read) that students are writing reflectively</li>
+                    </ul>
+                </div>
+
+                <h3>Check for Understanding (End of Lesson)</h3>
+                <p>The following questions assess mastery of lesson objectives:</p>
+
+                <div class="scenario-card">
+                    <h4>Question 1</h4>
+                    <p>After watching a documentary about shark attacks, Marcus feels nervous about his family's beach vacation—even though he knows shark attacks are extremely rare. Which type of bias is influencing Marcus's feelings?</p>
+                    <p>A) Confirmation bias &nbsp; B) Availability bias &nbsp; C) Implicit bias &nbsp; D) In-group bias</p>
+                    <div class="answer-key"><strong>Answer: B</strong> – Availability bias (dramatic imagery makes events feel more likely)</div>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Question 2</h4>
+                    <p>Priya is researching whether video games cause violence. She finds articles on both sides but spends much more time reading articles that agree with what she already believed. Which type of bias is Priya demonstrating?</p>
+                    <p>A) Confirmation bias &nbsp; B) Availability bias &nbsp; C) Implicit bias &nbsp; D) In-group bias</p>
+                    <div class="answer-key"><strong>Answer: A</strong> – Confirmation bias (seeking information that confirms existing beliefs)</div>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Question 3</h4>
+                    <p>Which statement best explains why humans have biases?</p>
+                    <p>A) Some people are raised to be judgmental<br>
+                    B) Bias is a brain malfunction that education can eliminate<br>
+                    C) Our brains use mental shortcuts to process information quickly, which helped humans survive<br>
+                    D) Bias only affects people who don't think carefully</p>
+                    <div class="answer-key"><strong>Answer: C</strong> – Biases are cognitive shortcuts that evolved to help humans survive</div>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Question 4</h4>
+                    <p>According to today's lesson, what is the real problem with bias?</p>
+                    <p>A) Having any bias means you are being unfair<br>
+                    B) Bias always leads to harmful decisions<br>
+                    C) Being unaware of your biases prevents you from making better choices<br>
+                    D) Bias cannot be changed once it develops</p>
+                    <div class="answer-key"><strong>Answer: C</strong> – Awareness is the key, not elimination</div>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Short Answer</h4>
+                    <p>Today you learned that all humans have biases—they're a normal part of how our brains work. In 2-3 sentences, explain why this matters for AI. (Hint: Think about what you learned in Chapter 2 about how AI learns.)</p>
+                    <div class="answer-key"><strong>Sample response:</strong> AI learns from examples created by humans (training data). If humans have biases, the examples we create will contain those biases too. This means AI might learn and repeat human biases without anyone realizing it.</div>
+                </div>
+
+                <h3>Field Journal Assessment</h3>
+                <table>
+                    <tr>
+                        <th>Points</th>
+                        <th>Criteria</th>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Thoughtful, specific reflection on all four prompts; makes personal connections; shows genuine metacognitive awareness</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>Addresses all prompts with reasonable depth; some personal connection; shows effort toward self-awareness</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>Addresses prompts but superficially; generic responses without personal specificity</td>
+                    </tr>
+                    <tr>
+                        <td>1</td>
+                        <td>Minimal engagement; incomplete responses</td>
+                    </tr>
+                </table>
+            </section>
+
+            <!-- DIFFERENTIATION SECTION -->
+            <section id="differentiation" class="section">
+                <h2>♿ Differentiation & Support</h2>
+
+                <h3>For Students Who Need More Support</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li>Provide a graphic organizer with the four bias types and space for examples</li>
+                        <li>Pair with supportive peers during scenario analysis</li>
+                        <li>Offer sentence starters for field journal: "One bias I noticed in myself is..." / "I think my brain uses this shortcut because..."</li>
+                        <li>Reduce number of scenarios to analyze (focus on 1-2 with depth)</li>
+                    </ul>
+                </div>
+
+                <h3>For Advanced Learners</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li>Ask them to create their own scenario demonstrating a bias type</li>
+                        <li>Challenge them to find examples where two bias types overlap</li>
+                        <li>Have them research additional bias types not covered in class</li>
+                        <li>Ask them to consider: "When might bias be adaptive vs. maladaptive?"</li>
+                    </ul>
+                </div>
+
+                <h3>For English Language Learners</h3>
+                <div class="objectives-list">
+                    <ul>
+                        <li>Pre-teach vocabulary: bias, shortcut, unconscious, stereotype, pattern</li>
+                        <li>Provide scenarios in written form (not just verbal)</li>
+                        <li>Allow field journal responses in native language if needed</li>
+                        <li>Pair with bilingual peer during group work</li>
+                    </ul>
+                </div>
+
+                <h3>For Students Who May Feel Targeted</h3>
+                <div class="warning-box">
+                    <p>Some students may have experienced bias directed at them and could find this lesson emotionally charged. Consider:</p>
+                    <ul>
+                        <li>Check in privately before class if you anticipate concerns</li>
+                        <li>Validate their experiences if shared: "Thank you for trusting us with that"</li>
+                        <li>Remind class of ground rule #5: "If someone shares experiencing bias, believe them"</li>
+                        <li>Offer alternative reflection prompt if standard prompts feel too personal</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- CHALLENGES SECTION -->
+            <section id="challenges" class="section">
+                <h2>🚧 Anticipating Challenges</h2>
+
+                <div class="scenario-card">
+                    <h4>Challenge: "I'm not biased!"</h4>
+                    <p><strong>Response:</strong> "That's actually a really common reaction—and it shows why bias is so tricky. We're not aware of our own biases by definition. The goal today isn't to prove you're biased—it's to understand how ALL human brains work, including our own."</p>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Challenge: Students introduce politically charged examples</h4>
+                    <p><strong>Response:</strong> "That's definitely an example of bias in action, and we'll explore bigger issues later in Chapter 4. For today, let's stick with everyday examples like the ones in our scenarios—it helps us understand the mechanics before tackling more complex situations."</p>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Challenge: "So bias is just an excuse for bad behavior?"</h4>
+                    <p><strong>Response:</strong> "Great question. Understanding bias doesn't excuse harmful behavior—it explains where it comes from. When we're aware of our biases, we can make better choices. The goal is awareness, not excuses."</p>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Challenge: Students become anxious about their own biases</h4>
+                    <p><strong>Response:</strong> "Noticing bias in yourself is actually the goal—it's growth, not failure. Everyone in this room, including me, has biases. The fact that you're becoming aware is exactly what we're hoping for."</p>
+                </div>
+
+                <div class="scenario-card">
+                    <h4>Challenge: Field journal entries are superficial</h4>
+                    <p><strong>Response:</strong> During work time, circulate and gently prompt: "Can you give me a specific example from this week?" or "What's one small decision you made today that might have involved a shortcut?"</p>
+                </div>
+            </section>
+
+            <!-- REFLECTION SECTION -->
+            <section id="reflection" class="section">
+                <h2>💭 Teacher Reflection</h2>
+
+                <p>After teaching this lesson, consider:</p>
+
+                <div class="objectives-list">
+                    <ul>
+                        <li><strong>Psychological safety:</strong> Did students seem comfortable discussing bias? What signals suggested safety or discomfort?</li>
+                        <li><strong>Balance:</strong> Did I successfully frame bias as cognitive rather than moral? Did any students seem defensive or accused?</li>
+                        <li><strong>Engagement:</strong> Which scenarios generated the best discussion? Which fell flat?</li>
+                        <li><strong>Bridge to AI:</strong> Did students make the connection to AI training data? How strong was that bridge?</li>
+                        <li><strong>Diversity:</strong> Did I honor different student experiences? Did anyone seem left out of the discussion?</li>
+                    </ul>
+                </div>
+
+                <div class="tip-box">
+                    <h4>Looking Ahead</h4>
+                    <p>Tomorrow's lesson (4.2) explicitly connects human bias to AI training data. Watch for students who seemed particularly engaged or resistant today—their reactions will inform how you present the AI connection tomorrow. Students who understood "garbage in, garbage out" from Chapter 2 will be ready to see how biased human data creates biased AI.</p>
+                </div>
+
+                <div class="success-box">
+                    <h4>Celebrate These Wins</h4>
+                    <ul>
+                        <li>Students acknowledging their own biases without shame</li>
+                        <li>Quality discussions about when bias is helpful vs. harmful</li>
+                        <li>Students making the Chapter 2 connection unprompted</li>
+                        <li>Respectful handling of diverse perspectives</li>
+                        <li>Genuine curiosity about what's coming next in the chapter</li>
+                    </ul>
+                </div>
+            </section>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+</body>
+</html>
